@@ -4,7 +4,6 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\InvitationController;
-use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ShortUrlController;
 use App\Http\Controllers\SuperAdminController;
@@ -26,10 +25,6 @@ Route::middleware(['auth', 'role:super_admin'])->group(function () {
 
     Route::get('/super-admin/urls', [SuperAdminController::class, 'urls']);
 });
-
-  // Route::middleware(['auth', 'role:admin'])
-   // ->get('/admin/dashboard', [AdminDashboardController::class, 'index'])
-   // ->name('admin.dashboard');
 
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
